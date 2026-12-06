@@ -135,17 +135,40 @@ This is **not** another hand-picked gate: it is a plug-in estimate of the Bayes 
 
 Theorem 2's Bayes rule is **not implementable**: \(A_t\) depends on \(y_t\), which is revealed only after the gate must act. Any realizable gate must plug in a causal estimate \(\widehat a_t(S_t)\) built from \(\{(S_i,A_i):i<t\}\) and fire at \(\widehat G_t=\mathbf 1\{\widehat a_t(S_t)>0.1\}\). The following bound quantifies the unavoidable loss.
 
-**Theorem 4.** Let \(a^\star(s)=\mathbb E[A_t\mid S_t=s]\) and \(G_t^\star=\mathbf 1\{a^\star(S_t)>0.1\}\). For any causal plug-in rule \(\widehat G_t\) with estimate \(\widehat a_t\),
+**Theorem 4 (sharp oracle identity and inequality).** Let \(\mathcal F_{t-1}\) be the predictable sigma-field, \(a^\star_t=\mathbb E[A_t\mid\mathcal F_{t-1}]\) the true conditional excess-miss fraction, \(G_t^\star=\mathbf 1\{a^\star_t>0.1\}\) the Bayes gate of Theorem 2, and \(\widehat G_t=\mathbf 1\{\widehat a_t>0.1\}\) any implementable plug-in gate with \(\widehat a_t\) \(\mathcal F_{t-1}\)-measurable. Write \(\delta_t=|a^\star_t-0.1|\) for the decision margin. Then:
 
+**(a) Exact oracle identity.**
 \[
 \mathrm{Gain}(G^\star)-\mathrm{Gain}(\widehat G)
-\;\le\;20\,\mathbb E\!\left[\Delta h_t\,\mathbf 1\{\widehat G_t\neq G_t^\star\}\right]
-\;\le\;20\,\mathbb E\!\left[\Delta h_t\,\mathbf 1\{\,|\widehat a_t-a^\star(S_t)|>\delta(S_t)\,\}\right], \tag{8}
+\;=\;20\,\mathbb E\!\left[\Delta h_t\;\delta_t\;\mathbf 1\{\widehat G_t\neq G_t^\star\}\right]. \tag{8a}
 \]
 
-where \(\delta(s)=|a^\star(s)-0.1|\) is the decision margin.
+**(b) Sharp oracle inequality.**
+\[
+0\;\le\;\mathrm{Gain}(G^\star)-\mathrm{Gain}(\widehat G)
+\;\le\;20\,\mathbb E\!\left[\Delta h_t\,|\widehat a_t-a^\star_t|\right]. \tag{8b}
+\]
 
-*Proof.* Write the per-time gain difference using (2). On \(\{G^\star=\widehat G\}\) it is zero. On \(\{\widehat G\ne G^\star\}\) the absolute gain is at most \(20\Delta h\) because \(\bar A\in[0,1]\). Taking expectations gives the first bound. The event of disagreement requires the estimate to cross the level 0.1 on the opposite side of \(a^\star\), which implies the estimation error exceeds the margin \(\delta(S_t)\); this gives the second bound. \(\square\)
+**(c) Margin form.**
+\[
+\mathrm{Gain}(G^\star)-\mathrm{Gain}(\widehat G)
+\;\le\;20\,\mathbb E\!\left[\Delta h_t\,\delta_t\,\mathbf 1\{|\widehat a_t-a^\star_t|>\delta_t\}\right]. \tag{8c}
+\]
+
+*Proof.* Since \(\widehat G_t,\Delta h_t,G_t^\star\) are \(\mathcal F_{t-1}\)-measurable, the tower property applied to (2) gives \(\mathrm{Gain}(G)=20\,\mathbb E[G_t\Delta h_t(a^\star_t-0.1)]\) for any such gate. Subtracting,
+\[
+\mathrm{Gain}(G^\star)-\mathrm{Gain}(\widehat G)
+=20\,\mathbb E\!\left[\Delta h_t\,(a^\star_t-0.1)\bigl(\mathbf 1\{a^\star_t>0.1\}-\mathbf 1\{\widehat a_t>0.1\}\bigr)\right].
+\]
+The bracketed product is **pointwise equal** to \(\delta_t\mathbf 1\{\widehat G_t\neq G_t^\star\}\): if the decisions agree it is zero; if \(a^\star_t>0.1,\widehat a_t\le0.1\) it equals \(a^\star_t-0.1=\delta_t\); if \(a^\star_t\le0.1,\widehat a_t>0.1\) it equals \(-(a^\star_t-0.1)=\delta_t\). This proves (8a). For (8b), on the disagreement event \(\delta_t<|\widehat a_t-a^\star_t|\) (the two estimates lie on opposite sides of 0.1), hence \(\delta_t\mathbf 1\{\widehat G_t\neq G_t^\star\}\le|\widehat a_t-a^\star_t|\) pointwise; take expectations. (8c) follows from \(\{\widehat G_t\neq G_t^\star\}\subseteq\{|\widehat a_t-a^\star_t|>\delta_t\}\). \(\square\)
+
+**Why this is strictly stronger than the previous Theorem 4.** The earlier version bounded the excess by \(20E[\Delta h\,\mathbf 1\{\widehat G\ne G^\star\}]\), discarding the margin \(\delta_t\) and giving a loose 0/1 bound (numerically: excess 0.13 against bound 2.04, a factor-15 gap). Identity (8a) retains the exact margin: a gate that misfires where the decision is nearly tied (\(a^\star\approx0.1\)) costs almost nothing, while a misfire far from the boundary is expensive. Inequality (8b) is the direct analogue of the classical plug-in classification excess bound \(2E|\widehat\eta-\eta|\), with the interval-score scale factor 20 and the width weight \(\Delta h\).
+
+**Corollary 4.0 (explicit rate).** If \(\widehat a_t\) is a trailing-window average of \(W\) past realizations of \(A\), then under boundedness \(|\widehat a_t-a^\star_t|=O_p(W^{-1/2})\) and (8b) yields
+\[
+\mathrm{Gain}(G^\star)-\mathrm{Gain}(\widehat G)=O\!\left(E[\Delta h]\,W^{-1/2}\right).
+\]
+Under a margin condition \(P(\delta_t\le u)\le Cu^\kappa\), the sharper identity (8a) improves this to \(O(E[\Delta h]\,W^{-(\kappa+1)/2})\). Both rates are testable on simulation without any real-data tuning.
 
 **Corollary 4.1 (irreducible lag at regime changes).** At a shock onset, \(a^\star(s)\) jumps by more than \(\delta(s)\) within a few time steps, while any causal estimate \(\widehat a_t\) based on a trailing window of length \(W\) changes by at most \(O(1/W)\) per step. Hence on a window of length \(O(W)\) after the jump, \(|\widehat a_t-a^\star|>\delta\) with probability bounded away from zero: the plug-in gate necessarily fires late. This is an information-theoretic lag, not a tuning failure; it explains why v2's gate "reacts only after misses accumulate" and why v9's plug-in Bayes rule shows the same entry-side delay.
 

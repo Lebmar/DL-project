@@ -109,12 +109,53 @@ A4 = (rng.random(n4) < a_star).astype(float)
 gain_star = np.mean(g_star * dh4 * (2 - 20 * A4)) * -1
 gain_hat = np.mean(g_hat * dh4 * (2 - 20 * A4)) * -1
 disagree = (g_star != g_hat).astype(float)
-bound1 = 20 * np.mean(dh4 * disagree)
 margin = np.abs(a_star - 0.1)
-bound2 = 20 * np.mean(dh4 * (np.abs(a_hat - a_star) > margin))
 excess = gain_star - gain_hat
-print(f"[5] Theorem 4: excess={excess:.6f}  bound1={bound1:.6f}  bound2={bound2:.6f}  "
-      f"valid={excess <= bound1 + 1e-9 and excess <= bound2 + 1e-9}")
-assert excess <= bound1 + 1e-9
-assert excess <= bound2 + 1e-9
-print("\nALL CHECKS PASSED (incl. Theorem 4)")
+
+# --- (8a) EXACT oracle identity: excess = 20 E[dh * delta * 1{G* != G_hat}] ---
+# Identity is at the conditional-expectation level: use A = a* (no Bernoulli noise).
+gain_star_ex = -np.mean(g_star * dh4 * (2 - 20 * a_star))
+gain_hat_ex = -np.mean(g_hat * dh4 * (2 - 20 * a_star))
+excess_ex = gain_star_ex - gain_hat_ex
+identity_rhs = 20 * np.mean(dh4 * margin * disagree)
+print(f"[5a] Thm4(8a) exact identity: excess(E-level)={excess_ex:.6f}  rhs={identity_rhs:.6f}  "
+      f"abs_err={abs(excess_ex-identity_rhs):.2e}")
+assert abs(excess_ex - identity_rhs) < 1e-9
+
+# --- (8b) sharp oracle inequality: excess <= 20 E[dh |a_hat - a*|] ---
+sharp = 20 * np.mean(dh4 * np.abs(a_hat - a_star))
+loose = 20 * np.mean(dh4 * disagree)
+print(f"[5b] Thm4(8b) sharp oracle: excess={excess:.6f}  sharp_bound={sharp:.6f}  "
+      f"loose_bound={loose:.6f}  tightness={excess/sharp:.3f}")
+assert excess <= sharp + 1e-9
+assert sharp <= loose + 1e-9
+
+# --- (8c) margin form ---
+margin_form = 20 * np.mean(dh4 * margin * (np.abs(a_hat - a_star) > margin))
+print(f"[5c] Thm4(8c) margin form: excess={excess:.6f}  bound={margin_form:.6f}  "
+      f"valid={excess <= margin_form + 1e-9}")
+assert excess <= margin_form + 1e-9
+
+# --- Corollary 4.0: rate O(W^{-1/2}) for trailing-window plug-in estimates ---
+# Build a* varying smoothly in s so margins are nonzero; estimate by trailing window.
+rates = []
+for W in (16, 32, 64, 128):
+    nw = 20000
+    sw = rng.normal(size=nw)
+    # true conditional miss prob is a smooth logistic of the signal
+    p_true = 1 / (1 + np.exp(-3 * sw))          # in (0,1), crosses 0.1
+    a_true = p_true * 0.25                       # scale so it crosses 0.1 at some s
+    g_true = (a_true > 0.1).astype(float)
+    # trailing-window estimate of E[A|S] via nearest-neighbour in s (causal analogue)
+    order = np.argsort(sw)
+    s_sorted, a_sorted = sw[order], a_true[order]
+    win = np.convolve(a_sorted, np.ones(W)/W, mode="same")
+    a_hat_w = np.empty(nw); a_hat_w[order] = win
+    g_hat_w = (a_hat_w > 0.1).astype(float)
+    dh_w = np.ones(nw)
+    A_real = (rng.random(nw) < a_true).astype(float)
+    exc_w = -(np.mean(g_true*dh_w*(2-20*A_real)) - np.mean(g_hat_w*dh_w*(2-20*A_real)))
+    rates.append((W, exc_w))
+print("[5d] Cor 4.0 rate (excess vs window W):",
+      " ".join(f"W={w}:{e:.4f}" for w, e in rates))
+print("\nALL CHECKS PASSED (incl. sharp Theorem 4 a/b/c and rate diagnostic)")

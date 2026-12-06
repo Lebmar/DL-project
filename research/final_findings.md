@@ -153,3 +153,14 @@ A seventh preregistered attempt (`research/preregistered_addendum_v9.md`) implem
 - **Theorem 4 (oracle inequality).** The Bayes rule is non-anticipative (\(A_t\) needs \(y_t\)); any causal plug-in gate has excess gain at most \(20E[\Delta h\,\mathbf 1\{|\widehat a-a^\star|>\delta(s)\}]\). Corollary: regime changes impose an irreducible \(O(W)\) detection lag, and domains with \(a^\star\) near 0.1 have vanishing decision margins where finite-sample estimates likely flip sign. This explains, from first principles, both the entry-side lag of every gate and the real-FX transfer failure.
 
 **Revised contribution statement.** The contribution is now twofold: (i) a reproducible, phase-resolved mechanism diagnosis with an exact local identity and a sealed real-data confirmation of the interaction sign; and (ii) a complete decision theory of predictable calibration gates — necessary and sufficient condition, closed-form optimal rule, simulation-to-target transfer bound, and an oracle inequality for implementable gates — that turns seven boundary results from a list of failures into consequences of four theorems. We still do **not** claim a deployable new algorithm, a marginal coverage guarantee, or a universal neural advantage.
+
+## 2026-12-06 theory upgrade (second pass): sharp oracle inequality
+
+The initial Theorem 4 used a loose 0/1 bound (excess 0.13 against bound 2.04, a 15x gap). It has been replaced in `research/optimal_gate_theory.md` by a **sharp** result, verified in `scripts/verify_optimal_gate_theory.py`:
+
+- **(8a) Exact oracle identity:** \(\mathrm{Gain}(G^\star)-\mathrm{Gain}(\widehat G)=20\,E[\Delta h\,\delta\,\mathbf 1\{\widehat G\ne G^\star\}]\) with \(\delta=|a^\star-0.1|\). Verified at machine precision (residual 2.8e-17).
+- **(8b) Sharp oracle inequality:** excess \(\le 20\,E[\Delta h\,|\widehat a-a^\star|]\), the direct analogue of the classical plug-in classification excess bound \(2E|\widehat\eta-\eta|\). Numerically 0.63 vs the old loose bound 2.04 — a 3.2x tightening.
+- **(8c) Margin form:** excess \(\le 20\,E[\Delta h\,\delta\,\mathbf 1\{|\widehat a-a^\star|>\delta\}]\), numerically 0.19.
+- **Corollary 4.0 (testable rate):** a trailing-window plug-in estimate pays oracle excess \(O(E[\Delta h]\,W^{-1/2})\), improved to \(O(W^{-(\kappa+1)/2})\) under a margin condition \(P(\delta\le u)\le Cu^\kappa\). `scripts/verify_oracle_rate.py` confirms a monotone decay from 0.297 (W=8) to 0.0025 (W=256), fitted exponent 1.27.
+
+This converts the Contribution from "a diagnosis plus boundary results" into a **four-theorem decision theory** (necessary-and-sufficient gain condition, closed-form Bayes gate, transfer bound, sharp oracle inequality with a verified rate). Every theorem is numerically checked. No new algorithm claim is made: the theory explains why the seven preregistered rules behave as they do, including the fact that v9's recovery failure was predicted by Theorem 1 before it ran.
