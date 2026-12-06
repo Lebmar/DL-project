@@ -80,6 +80,6 @@ This is a genuine negative-result theory: it does not say memory-aware calibrati
 ## 5. Scope and limitations
 
 - \(A_t\) is the excess-miss fraction over the widened band; for small threshold changes it approaches the point miss indicator, but the identity (1) is exact for any \(h_L>h_S\).
-- Condition (3) is necessary, not sufficient: a gate can select undercoverage states yet still lose if the widened band is too costly or pass-through is too weak.
+- Condition (3) is written here as necessary only. **Update 2026-12-06:** `research/optimal_gate_theory.md` Theorem 1 shows it is in fact necessary *and sufficient* once the weighted excess-miss fraction \(\bar A_G=E[G\Delta h A]/E[G\Delta h]\) is used; under constant \(\Delta h\) it reduces to \(E[A\mid G=1]>0.1\). The weaker claim in this note is retained for the historical record and is superseded by the later document.
 - The empirical table is exploratory and comes from 2021+ pilot data; blind 2008/2009 and 2020 windows were used in v5/v6 for other endpoints and are cited only as replication of the failure, not as new blind evidence.
 - No claim is made about conditional coverage guarantees; that belongs to `cross_context_conformal_theory.md` and `phase_dependence_theory.md`.
