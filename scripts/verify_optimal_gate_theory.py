@@ -1,0 +1,120 @@
+"""Numerical verification of optimal_gate_theory.md Theorems 1-3.
+
+All checks are distribution-free Monte Carlo / exhaustive enumeration. No project
+artifacts are used. Run: .venv/bin/python scripts/verify_optimal_gate_theory.py
+"""
+import numpy as np
+
+rng = np.random.default_rng(20261206)
+
+
+def excess_miss_fraction(r, h_s, h_l):
+    """A(r;h_s,h_l) = (1/(h_l-h_s)) int_{h_s}^{h_l} 1{r > u} du
+    = fraction of the widened band that lies below the residual (is uncovered).
+    """
+    return np.clip((r - h_s) / (h_l - h_s), 0.0, 1.0)
+
+
+def score(h, r):
+    return 2 * h + 20 * np.maximum(r - h, 0.0)
+
+
+# ---- Check identity (1) pointwise, random r, h_s, h_l ----
+max_err = 0.0
+for _ in range(20000):
+    h_s = rng.uniform(0.01, 3.0)
+    h_l = h_s + rng.uniform(0.01, 3.0)
+    r = rng.uniform(0.0, 8.0)
+    a = excess_miss_fraction(r, h_s, h_l)
+    lhs = score(h_l, r) - score(h_s, r)
+    rhs = (h_l - h_s) * (2 - 20 * a)
+    max_err = max(max_err, abs(lhs - rhs))
+print(f"[1] identity (1) max abs error over 20000 draws: {max_err:.3e}")
+assert max_err < 1e-10
+
+# ---- Check Theorem 1: Delta_G = 2 E[G dh] (1 - 10 Abar) ----
+n = 200000
+h_s = rng.uniform(0.2, 2.0, n)
+dh = rng.uniform(0.05, 1.5, n)
+h_l = h_s + dh
+z = rng.normal(size=n)                       # predictable signal
+g = (z > 0.3).astype(float)                  # gate
+r = np.abs(z * 1.5 + rng.normal(size=n))     # residual, correlated with z
+a = excess_miss_fraction(r, h_s, h_l)
+
+gain_direct = -np.mean(g * dh * (2 - 20 * a))
+mask = g > 0
+abar = np.mean(dh[mask] * a[mask]) / np.mean(dh[mask])
+gain_theorem = 20 * np.mean(g * dh) * (abar - 0.1)
+print(f"[2] Theorem 1: direct={gain_direct:.6f}  formula={gain_theorem:.6f}  "
+      f"Abar={abar:.4f}  sign={np.sign(gain_direct):.0f}/{np.sign(abar-0.1):.0f}")
+assert abs(gain_direct - gain_theorem) < 1e-10
+assert np.sign(gain_direct) == np.sign(abar - 0.1)
+
+# ---- Check Theorem 2: Bayes gate attains max over a family of threshold gates ----
+# Discretise signal z into bins; optimal gate per (4) is plug-in conditional mean.
+bins = np.quantile(z, np.linspace(0, 1, 21))
+idx = np.clip(np.digitize(z, bins[1:-1]), 0, 19)
+cond_num = np.bincount(idx, weights=dh * a, minlength=20)
+cond_den = np.bincount(idx, weights=dh, minlength=20)
+cond_rate = np.divide(cond_num, cond_den, out=np.zeros(20), where=cond_den > 0)
+g_opt = (cond_rate[idx] > 0.1).astype(float)
+
+# brute force: all threshold gates on z (maximize gain = -E[G dh (2-20A)])
+best = -np.inf
+best_t = None
+for t in np.quantile(z, np.linspace(0.01, 0.99, 99)):
+    gt = (z > t).astype(float)
+    val = -np.mean(gt * dh * (2 - 20 * a))
+    if val > best:
+        best, best_t = val, t
+val_opt = -np.mean(g_opt * dh * (2 - 20 * a))
+print(f"[3] Theorem 2: plug-in Bayes gate={val_opt:.6f}  best threshold gate={best:.6f} "
+      f"(t={best_t:.3f})  optimal>=best: {val_opt >= best - 1e-12}")
+assert val_opt >= best - 1e-12
+
+# ---- Check Theorem 3: transfer identity and (7) ----
+# Treat first half as "simulation", second half as "target" with a shifted regime.
+half = n // 2
+z_t = rng.normal(size=half)
+g_t = (z_t > 0.3).astype(float)
+h_s_t = rng.uniform(0.2, 2.0, half)
+dh_t = rng.uniform(0.05, 1.5, half)
+r_t = np.abs(z_t * 1.5 + rng.normal(size=half)) * 0.6   # lower miss rate in target
+a_t = excess_miss_fraction(r_t, h_s_t, h_s_t + dh_t)
+
+gain_tar = -np.mean(g_t * dh_t * (2 - 20 * a_t))
+abar_tar = np.mean(dh_t[g_t > 0] * a_t[g_t > 0]) / np.mean(dh_t[g_t > 0])
+margin = abar - 0.1
+shift = abar_tar - abar
+print(f"[4] Theorem 3: source Abar={abar:.4f} (margin={margin:+.4f}), "
+      f"target Abar={abar_tar:.4f} (shift={shift:+.4f}), "
+      f"gain_tar={gain_tar:.6f}, predicted sign={np.sign(shift + margin):.0f}, "
+      f"actual sign={np.sign(gain_tar):.0f}")
+assert np.sign(gain_tar) == np.sign(shift + margin) or abs(gain_tar) < 1e-9
+
+print("\nALL CHECKS PASSED")
+
+# ---- Check Theorem 4: oracle inequality ----
+n4 = 100000
+s4 = rng.normal(size=n4)
+a_star = 0.05 + 0.15 * (s4 > 0)           # true P(miss): 0.05 below, 0.20 above
+g_star = (a_star > 0.1).astype(float)
+noise = rng.normal(0, 0.08, n4)           # estimation error
+a_hat = np.clip(a_star + noise, 0, 1)
+g_hat = (a_hat > 0.1).astype(float)
+dh4 = rng.uniform(0.1, 1.0, n4)
+# realized A ~ Bernoulli-ish around a_star
+A4 = (rng.random(n4) < a_star).astype(float)
+gain_star = np.mean(g_star * dh4 * (2 - 20 * A4)) * -1
+gain_hat = np.mean(g_hat * dh4 * (2 - 20 * A4)) * -1
+disagree = (g_star != g_hat).astype(float)
+bound1 = 20 * np.mean(dh4 * disagree)
+margin = np.abs(a_star - 0.1)
+bound2 = 20 * np.mean(dh4 * (np.abs(a_hat - a_star) > margin))
+excess = gain_star - gain_hat
+print(f"[5] Theorem 4: excess={excess:.6f}  bound1={bound1:.6f}  bound2={bound2:.6f}  "
+      f"valid={excess <= bound1 + 1e-9 and excess <= bound2 + 1e-9}")
+assert excess <= bound1 + 1e-9
+assert excess <= bound2 + 1e-9
+print("\nALL CHECKS PASSED (incl. Theorem 4)")

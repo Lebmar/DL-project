@@ -1,0 +1,37 @@
+{
+  "signal": "miss64",
+  "L": 16,
+  "W": 128,
+  "eps": 0.0,
+  "level": 0.1,
+  "combined_gain": 0.014464432349580125,
+  "selection": "max combined gain on d0-d2 GRU",
+  "grid": {
+    "signals": [
+      "miss16",
+      "miss32",
+      "miss64",
+      "gap",
+      "score"
+    ],
+    "L": [
+      16,
+      32,
+      64
+    ],
+    "W": [
+      128,
+      256
+    ],
+    "eps": [
+      0.0,
+      0.01
+    ]
+  },
+  "dev_datasets": [
+    0,
+    1,
+    2
+  ],
+  "seeds": "all d0-d2 simulation seeds"
+}
