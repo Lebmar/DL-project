@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-06",
+  "status": "POST-HOC DIAGNOSTIC \u2014 not preregistered",
+  "protocol": "research/preregistered_addendum_v7.md (stopping rule applies)",
+  "seeds": [
+    731,
+    1731,
+    2731
+  ],
+  "epochs": 12,
+  "assets": [
+    "USD",
+    "JPY",
+    "GBP",
+    "CHF"
+  ],
+  "train_end": "2006-12-31",
+  "validation": [
+    "2007-01-01",
+    "2007-12-31"
+  ],
+  "windows": [
+    [
+      "2008-01-01",
+      "2009-12-31"
+    ],
+    [
+      "2020-01-01",
+      "2020-12-31"
+    ],
+    [
+      "2010-01-01",
+      "2019-12-31"
+    ]
+  ],
+  "data_sha256": "171838853de5975c1b837195b908b75569617f3a34e4af266ec0b9201b3fae47",
+  "wall_seconds": 7.002508878707886,
+  "python": "3.12.13",
+  "torch": "2.14.1"
+}

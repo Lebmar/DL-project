@@ -1,0 +1,24 @@
+{
+  "rho": 1.0,
+  "dev_objective": 0.0,
+  "selection": "max ABSOLUTE interval-score improvement on d0-d2 GRU (see addendum v8 \u00a72 correction)",
+  "grid": [
+    0.9,
+    0.92,
+    0.94,
+    0.95,
+    0.96,
+    0.98,
+    1.0
+  ],
+  "dev_datasets": [
+    0,
+    1,
+    2
+  ],
+  "seeds": [
+    1701,
+    1702,
+    1703
+  ]
+}
