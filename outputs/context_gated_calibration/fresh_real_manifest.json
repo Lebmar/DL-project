@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-05",
+  "protocol": "research/preregistered_addendum_v3.md",
+  "hyperparameters": {
+    "length": 32,
+    "theta": 0.02,
+    "objective_score": 5.476432770490646,
+    "event_coverage": 0.87642822265625,
+    "fixed_best": "rolling128",
+    "fixed_best_score": 5.65415154894193,
+    "selection": "development datasets 0-2, GRU context64, entry32+recovery64"
+  },
+  "source_sha256": "a2d35894a94160e6e4a36c54f696aa7914aeb28d81a1657eac3ff0cd2cf93349",
+  "data": {
+    "sha256": "171838853de5975c1b837195b908b75569617f3a34e4af266ec0b9201b3fae47",
+    "first": "2008-01-02",
+    "last": "2026-12-04",
+    "rows": 2506,
+    "assets": [
+      "PLN",
+      "CZK",
+      "HUF",
+      "ISK",
+      "TRY",
+      "BRL",
+      "MXN",
+      "ZAR"
+    ],
+    "source_url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip"
+  },
+  "train_end": "2018-12-31",
+  "validation_end": "2020-12-31",
+  "evaluation_start": "2021-01-01",
+  "evaluation_end": "2026-10-09",
+  "reused_sealed_segment": false,
+  "reused_v2_crosses": false,
+  "seeds": [
+    731,
+    1731,
+    2731
+  ],
+  "assets": [
+    "PLN",
+    "CZK",
+    "HUF",
+    "ISK",
+    "TRY",
+    "BRL",
+    "MXN",
+    "ZAR"
+  ],
+  "bootstrap": {
+    "block_days": 20,
+    "reps": 2000
+  },
+  "limitations": [
+    "fresh crosses share EUR and are not independent assets",
+    "rule requires both context lengths at deployment",
+    "no coverage guarantee claimed"
+  ]
+}

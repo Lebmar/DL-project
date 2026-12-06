@@ -1,0 +1,9 @@
+{
+  "length": 32,
+  "theta": 0.02,
+  "objective_score": 5.476432770490646,
+  "event_coverage": 0.87642822265625,
+  "fixed_best": "rolling128",
+  "fixed_best_score": 5.65415154894193,
+  "selection": "development datasets 0-2, GRU context64, entry32+recovery64"
+}

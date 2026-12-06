@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-05",
+  "protocol": "research/preregistered_protocol.md",
+  "python": "3.12.13",
+  "torch": "2.14.1",
+  "numpy": "2.5.4",
+  "source_sha256": "a9c01580b46600e68db027001691426df71d8c66d783957d82fd29fd31056c46",
+  "protocol_sha256": "7ccffb93cb1a79f13a43817ea753717b9411250f97d437ab3a8b100962a4292d",
+  "datasets": [
+    0,
+    1,
+    2
+  ],
+  "architectures": [
+    "gru",
+    "tcn"
+  ],
+  "train_seeds": [
+    1701,
+    1702,
+    1703,
+    1704,
+    1705
+  ],
+  "epochs": 30,
+  "patience": 5,
+  "test_paths_per_dataset": 128,
+  "length": 768,
+  "burn_in": 128,
+  "scenarios": [
+    "gaussian_k3_D1_primary",
+    "gaussian_k3_D5_primary",
+    "gaussian_k3_D32_primary",
+    "gaussian_k3_D128_primary",
+    "studentt_k2_D5_robustness",
+    "studentt_k2_D128_robustness",
+    "studentt_k4_D5_robustness",
+    "studentt_k4_D128_robustness",
+    "studentt_k0.5_D5_robustness",
+    "studentt_k0.5_D128_robustness",
+    "sv_k2_D5_robustness",
+    "sv_k2_D128_robustness",
+    "sv_k4_D5_robustness",
+    "sv_k4_D128_robustness",
+    "sv_k0.5_D5_robustness",
+    "sv_k0.5_D128_robustness"
+  ],
+  "contexts": [
+    16,
+    64
+  ],
+  "windows": [
+    32,
+    128
+  ],
+  "bootstrap_reps": 2000,
+  "wall_seconds": 1759.9122049808502,
+  "limitations": [
+    "crossed bootstrap over 5 seeds and 128 paths within each dataset; only 3 datasets",
+    "a != b is diagnostic intervention without coverage guarantee",
+    "true sigma and event labels are evaluation-only",
+    "no real data in this run",
+    "entry32 includes recovery for short events"
+  ]
+}

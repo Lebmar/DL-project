@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-06",
+  "protocol": "research/preregistered_addendum_v5.md",
+  "hyperparameters": {
+    "eta": 0.01,
+    "halflife": 64.0,
+    "objective_score": 5.486471566076155,
+    "event_coverage": 0.8905293782552084,
+    "selection": "d0-d2 GRU, entry32+recovery64, event-minus-control adjusted score"
+  },
+  "train_end": "2006-12-31",
+  "validation": [
+    "2007-01-01",
+    "2007-12-31"
+  ],
+  "replay_start": "2007-01-01",
+  "windows": {
+    "crisis_A": [
+      "2008-01-01",
+      "2009-12-31"
+    ],
+    "crisis_B": [
+      "2020-01-01",
+      "2020-12-31"
+    ],
+    "normal": [
+      "2010-01-01",
+      "2019-12-31"
+    ]
+  },
+  "assets": [
+    "USD",
+    "JPY",
+    "GBP",
+    "CHF"
+  ],
+  "seeds": [
+    731,
+    1731,
+    2731
+  ],
+  "epochs": 12,
+  "data": {
+    "sha256": "171838853de5975c1b837195b908b75569617f3a34e4af266ec0b9201b3fae47",
+    "first": "1999-01-04",
+    "last": "2026-12-04",
+    "rows": 7151,
+    "source_url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip"
+  },
+  "bootstrap": {
+    "block_days": 20,
+    "reps": 2000
+  },
+  "fits": [
+    {
+      "seed": 731,
+      "validation_nll": 0.5576769451300303,
+      "epochs": 12
+    },
+    {
+      "seed": 1731,
+      "validation_nll": 0.5595388794646544,
+      "epochs": 12
+    },
+    {
+      "seed": 2731,
+      "validation_nll": 0.5656772759615206,
+      "epochs": 12
+    }
+  ],
+  "wall_seconds": 9.456282138824463,
+  "python": "3.12.13",
+  "torch": "2.14.1",
+  "script_sha256": "7483075c0fc13a64041f8dc8d919aedca4f2e5d178f8e2b7bb2f1f483052bb04",
+  "limitations": [
+    "fresh checkpoint trained through 2006 to avoid crisis leakage",
+    "EUR crosses are correlated",
+    "no regime labels or executable prices",
+    "no marginal coverage guarantee claimed for the predictable mixture"
+  ]
+}

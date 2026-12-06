@@ -1,0 +1,9 @@
+{
+  "length": 32,
+  "tau": 0.12,
+  "objective_score": 5.556107928355535,
+  "event_coverage": 0.8644226074218749,
+  "fixed_best": "rolling128",
+  "fixed_best_score": 5.65415154894193,
+  "selection": "development datasets 0-2, GRU, context 64, entry32+recovery64"
+}

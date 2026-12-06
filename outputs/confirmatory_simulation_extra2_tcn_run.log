@@ -1,0 +1,201 @@
+{"dataset": 3, "architecture": "tcn", "seed": 1701, "wall_seconds": 47.47772169113159}
+{"dataset": 3, "architecture": "tcn", "seed": 1702, "wall_seconds": 48.00713109970093}
+{"dataset": 3, "architecture": "tcn", "seed": 1703, "wall_seconds": 54.782052993774414}
+{"dataset": 3, "architecture": "tcn", "seed": 1704, "wall_seconds": 59.06218194961548}
+{"dataset": 3, "architecture": "tcn", "seed": 1705, "wall_seconds": 50.503560066223145}
+{"dataset": 4, "architecture": "tcn", "seed": 1701, "wall_seconds": 48.83470797538757}
+{"dataset": 4, "architecture": "tcn", "seed": 1702, "wall_seconds": 48.470617055892944}
+{"dataset": 4, "architecture": "tcn", "seed": 1703, "wall_seconds": 47.36530685424805}
+{"dataset": 4, "architecture": "tcn", "seed": 1704, "wall_seconds": 47.651432275772095}
+{"dataset": 4, "architecture": "tcn", "seed": 1705, "wall_seconds": 45.40568709373474}
+{"dataset": 5, "architecture": "tcn", "seed": 1701, "wall_seconds": 49.46064209938049}
+{"dataset": 5, "architecture": "tcn", "seed": 1702, "wall_seconds": 43.13240694999695}
+{"dataset": 5, "architecture": "tcn", "seed": 1703, "wall_seconds": 44.35689401626587}
+{"dataset": 5, "architecture": "tcn", "seed": 1704, "wall_seconds": 51.35382699966431}
+{"dataset": 5, "architecture": "tcn", "seed": 1705, "wall_seconds": 51.61261200904846}
+{
+  "wall_seconds": 749.6748051643372,
+  "effects_rows": 702,
+  "primary_entries": [
+    {
+      "dataset": 3,
+      "architecture": "tcn",
+      "scenario": "gaussian_k3_D1_primary",
+      "phase": "entry32",
+      "metric": "interval_score",
+      "effect": "original_diagonal",
+      "mean": 0.013442864903469099,
+      "ci95_low": -0.0015085881004984353,
+      "ci95_high": 0.031104447528119885,
+      "seed_min": -0.0006001533666996212,
+      "seed_max": 0.025916070500241632,
+      "seeds_positive": 4,
+      "seeds_negative": 1
+    },
+    {
+      "dataset": 3,
+      "architecture": "tcn",
+      "scenario": "gaussian_k3_D5_primary",
+      "phase": "entry32",
+      "metric": "interval_score",
+      "effect": "original_diagonal",
+      "mean": -0.06078128019777233,
+      "ci95_low": -0.10723600566102742,
+      "ci95_high": -0.021684440278882063,
+      "seed_min": -0.08858203379792637,
+      "seed_max": -0.014755668671424065,
+      "seeds_positive": 0,
+      "seeds_negative": 5
+    },
+    {
+      "dataset": 3,
+      "architecture": "tcn",
+      "scenario": "gaussian_k3_D32_primary",
+      "phase": "entry32",
+      "metric": "interval_score",
+      "effect": "original_diagonal",
+      "mean": -0.07336341740649299,
+      "ci95_low": -0.28774268049050206,
+      "ci95_high": 0.1281980082278045,
+      "seed_min": -0.4035016758733925,
+      "seed_max": 0.1691478969517378,
+      "seeds_positive": 3,
+      "seeds_negative": 2
+    },
+    {
+      "dataset": 3,
+      "architecture": "tcn",
+      "scenario": "gaussian_k3_D128_primary",
+      "phase": "entry32",
+      "metric": "interval_score",
+      "effect": "original_diagonal",
+      "mean": -0.07336341740649299,
+      "ci95_low": -0.28774268049050206,
+      "ci95_high": 0.1281980082278045,
+      "seed_min": -0.4035016758733925,
+      "seed_max": 0.1691478969517378,
+      "seeds_positive": 3,
+      "seeds_negative": 2
+    },
+    {
+      "dataset": 4,
+      "architecture": "tcn",
+      "scenario": "gaussian_k3_D1_primary",
+      "phase": "entry32",
+      "metric": "interval_score",
+      "effect": "original_diagonal",
+      "mean": 0.007749257155250688,
+      "ci95_low": -0.004766103500621182,
+      "ci95_high": 0.024847096962083547,
+      "seed_min": 0.0010467849719524164,
+      "seed_max": 0.024965956633189002,
+      "seeds_positive": 5,
+      "seeds_negative": 0
+    },
+    {
+      "dataset": 4,
+      "architecture": "tcn",
+      "scenario": "gaussian_k3_D5_primary",
+      "phase": "entry32",
+      "metric": "interval_score",
+      "effect": "original_diagonal",
+      "mean": -0.022353272291883202,
+      "ci95_low": -0.051812387120483486,
+      "ci95_high": 0.004284795387384761,
+      "seed_min": -0.04024659971822765,
+      "seed_max": 0.010905938684433826,
+      "seeds_positive": 1,
+      "seeds_negative": 4
+    },
+    {
+      "dataset": 4,
+      "architecture": "tcn",
+      "scenario": "gaussian_k3_D32_primary",
+      "phase": "entry32",
+      "metric": "interval_score",
+      "effect": "original_diagonal",
+      "mean": -0.2046831427859254,
+      "ci95_low": -0.3692437367424445,
+      "ci95_high": -0.044654945301564455,
+      "seed_min": -0.4388246163431452,
+      "seed_max": 0.04142721348657545,
+      "seeds_positive": 1,
+      "seeds_negative": 4
+    },
+    {
+      "dataset": 4,
+      "architecture": "tcn",
+      "scenario": "gaussian_k3_D128_primary",
+      "phase": "entry32",
+      "metric": "interval_score",
+      "effect": "original_diagonal",
+      "mean": -0.2046831427859254,
+      "ci95_low": -0.3692437367424445,
+      "ci95_high": -0.044654945301564455,
+      "seed_min": -0.4388246163431452,
+      "seed_max": 0.04142721348657545,
+      "seeds_positive": 1,
+      "seeds_negative": 4
+    },
+    {
+      "dataset": 5,
+      "architecture": "tcn",
+      "scenario": "gaussian_k3_D1_primary",
+      "phase": "entry32",
+      "metric": "interval_score",
+      "effect": "original_diagonal",
+      "mean": 0.0006399934164289655,
+      "ci95_low": -0.008707357131204642,
+      "ci95_high": 0.012062905554820678,
+      "seed_min": -0.006086654420746972,
+      "seed_max": 0.005054441345588155,
+      "seeds_positive": 3,
+      "seeds_negative": 2
+    },
+    {
+      "dataset": 5,
+      "architecture": "tcn",
+      "scenario": "gaussian_k3_D5_primary",
+      "phase": "entry32",
+      "metric": "interval_score",
+      "effect": "original_diagonal",
+      "mean": -0.017192659188329427,
+      "ci95_low": -0.04198807311525384,
+      "ci95_high": 0.004713148907815489,
+      "seed_min": -0.04726791445607155,
+      "seed_max": 0.0018810077258748087,
+      "seeds_positive": 1,
+      "seeds_negative": 4
+    },
+    {
+      "dataset": 5,
+      "architecture": "tcn",
+      "scenario": "gaussian_k3_D32_primary",
+      "phase": "entry32",
+      "metric": "interval_score",
+      "effect": "original_diagonal",
+      "mean": -0.11378803435716822,
+      "ci95_low": -0.3700705212791876,
+      "ci95_high": 0.15027374972275592,
+      "seed_min": -0.5277726052884956,
+      "seed_max": 0.30366593760953076,
+      "seeds_positive": 2,
+      "seeds_negative": 3
+    },
+    {
+      "dataset": 5,
+      "architecture": "tcn",
+      "scenario": "gaussian_k3_D128_primary",
+      "phase": "entry32",
+      "metric": "interval_score",
+      "effect": "original_diagonal",
+      "mean": -0.11378803435716822,
+      "ci95_low": -0.3700705212791876,
+      "ci95_high": 0.15027374972275592,
+      "seed_min": -0.5277726052884956,
+      "seed_max": 0.30366593760953076,
+      "seeds_positive": 2,
+      "seeds_negative": 3
+    }
+  ]
+}

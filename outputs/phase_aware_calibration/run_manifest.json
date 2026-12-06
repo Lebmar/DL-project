@@ -1,0 +1,8 @@
+{
+  "mode": "real",
+  "protocol": "research/preregistered_addendum_v2.md",
+  "source_sha256": "9592d7184dee5a6cffabe15915ae0183b3df9dc1ef7a1b54eb3b1583304439b7",
+  "python": "3.12.13",
+  "torch": "2.14.1",
+  "wall_seconds": 26.189260005950928
+}

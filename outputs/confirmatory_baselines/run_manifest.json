@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-05",
+  "python": "3.12.13",
+  "source_sha256": "b13708c2f03d43e81f23a60dff928bd9787c60445915618b83a239aafea88dc6",
+  "input": "/Users/lebmar/Desktop/Deep Learning/DL-Project/03_code/DL-project/outputs/confirmatory_simulation/issued",
+  "methods": [
+    "native",
+    "rolling32",
+    "rolling128",
+    "aci",
+    "ewma",
+    "double_ewma",
+    "garch_t",
+    "sfogd_strong",
+    "saocp_strong"
+  ],
+  "garch_parameters": {
+    "0": {
+      "omega": 0.0435859028285481,
+      "alpha": 0.14399876512242624,
+      "beta": 0.8549900129205468,
+      "nll": 1.706636954024288
+    },
+    "1": {
+      "omega": 0.03238121953922708,
+      "alpha": 0.12344257906459599,
+      "beta": 0.8755574199950448,
+      "nll": 1.7078780977443682
+    },
+    "2": {
+      "omega": 0.02870911097839466,
+      "alpha": 0.11156762656084371,
+      "beta": 0.8840168286565531,
+      "nll": 1.607234866133751
+    }
+  },
+  "bootstrap_reps": 2000,
+  "wall_seconds": 188.60673689842224,
+  "limitations": [
+    "strong methods use pre-onset control scores for warmup and scale estimate",
+    "no theoretical coverage guarantee is claimed for financial scores",
+    "control subtraction uses identical absolute target dates"
+  ]
+}

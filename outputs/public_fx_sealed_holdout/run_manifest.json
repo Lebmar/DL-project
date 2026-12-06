@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-05",
+  "protocol": "research/preregistered_protocol.md",
+  "status": "one-shot confirmatory after protocol freeze",
+  "python": "3.12.13",
+  "torch": "2.14.1",
+  "source_sha256": "aa6f52db92db3b53e8596cc14e616fedc561f6bae5c72f40f25f72f9fe6887db",
+  "data": {
+    "sha256": "171838853de5975c1b837195b908b75569617f3a34e4af266ec0b9201b3fae47",
+    "first": "1999-01-04",
+    "last": "2026-12-04",
+    "rows": 7151,
+    "source_url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip"
+  },
+  "split": "2026-10-09",
+  "holdout_first": "2026-10-12",
+  "holdout_last": "2026-12-04",
+  "holdout_observations": 40,
+  "date_block_days": 20,
+  "bootstrap_reps": 2000,
+  "fits": [
+    {
+      "seed": 731,
+      "validation_nll": 0.12639255030080676,
+      "holdout_rows": 1280
+    },
+    {
+      "seed": 1731,
+      "validation_nll": 0.1269248917233199,
+      "holdout_rows": 1280
+    },
+    {
+      "seed": 2731,
+      "validation_nll": 0.12854170775972307,
+      "holdout_rows": 1280
+    }
+  ],
+  "wall_seconds": 15.163342237472534,
+  "limitations": [
+    "four EUR crosses are not independent assets",
+    "checkpoints selected on 2019-2020 validation only",
+    "no event labels or true scales in real data",
+    "single sealed evaluation; do not retune on this segment"
+  ]
+}

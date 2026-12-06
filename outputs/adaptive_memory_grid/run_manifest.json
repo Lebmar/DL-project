@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-05",
+  "protocol": "research/preregistered_addendum_2026_12_05.md",
+  "source_sha256": "6da97b6963f324206822c873614b765677e31c7f79a804616e4dc4471667e2bf",
+  "input": "/Users/lebmar/Desktop/Deep Learning/DL-Project/03_code/DL-project/outputs/confirmatory_simulation/issued",
+  "method_memory_grids": {
+    "saocp_lifetime": [
+      4,
+      8,
+      16
+    ],
+    "aci_gamma": [
+      0.005,
+      0.01,
+      0.02
+    ],
+    "two_ewma_fast": [
+      0.8,
+      0.9
+    ]
+  },
+  "strong_paths_per_seed": 32,
+  "bootstrap_reps": 2000,
+  "wall_seconds": 1038.3169400691986,
+  "limitations": [
+    "SAOCP uses 32 paths per seed; ACI and two-EWMA use 128",
+    "memory grids are diagnostic, not tuned on sealed data",
+    "no coverage guarantee for financial score bounds"
+  ]
+}

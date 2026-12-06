@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-05",
+  "protocol": "research/preregistered_addendum_v4.md",
+  "hyperparameters": {
+    "length": 16,
+    "theta": 0.01,
+    "miss_length": 64,
+    "tau": 0.1,
+    "objective_score": 5.58800748984019,
+    "event_coverage": 0.8600138346354167,
+    "fixed_best": "rolling128",
+    "selection": "development datasets 0-2, GRU context64, entry32+recovery64"
+  },
+  "source_sha256": "34b4ac6a01848a22836f6e8e54561aeaad63b6d5e577011abaa84310f8fa9652",
+  "data": {
+    "sha256": "171838853de5975c1b837195b908b75569617f3a34e4af266ec0b9201b3fae47",
+    "first": "2011-01-03",
+    "last": "2026-12-04",
+    "rows": 4077,
+    "assets": [
+      "CNY",
+      "HKD",
+      "SGD",
+      "KRW",
+      "INR",
+      "IDR",
+      "MYR",
+      "PHP",
+      "THB",
+      "ILS"
+    ],
+    "source_url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip"
+  },
+  "train_end": "2018-12-31",
+  "validation_end": "2020-12-31",
+  "evaluation_start": "2021-01-01",
+  "evaluation_end": "2026-10-09",
+  "reused_sealed_segment": false,
+  "reused_v2_crosses": false,
+  "reused_v3_crosses": false,
+  "seeds": [
+    731,
+    1731,
+    2731
+  ],
+  "assets": [
+    "CNY",
+    "HKD",
+    "SGD",
+    "KRW",
+    "INR",
+    "IDR",
+    "MYR",
+    "PHP",
+    "THB",
+    "ILS"
+  ],
+  "bootstrap": {
+    "block_days": 20,
+    "reps": 2000
+  },
+  "limitations": [
+    "fresh crosses share EUR and are not independent assets",
+    "rule requires two contexts at deployment",
+    "third iterative attempt; all attempts must be reported",
+    "no coverage guarantee claimed"
+  ]
+}

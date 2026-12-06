@@ -1,0 +1,7 @@
+{
+  "eta": 0.01,
+  "halflife": 64.0,
+  "objective_score": 5.486471566076155,
+  "event_coverage": 0.8905293782552084,
+  "selection": "d0-d2 GRU, entry32+recovery64, event-minus-control adjusted score"
+}

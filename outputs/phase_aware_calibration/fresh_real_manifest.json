@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-05",
+  "protocol": "research/preregistered_addendum_v2.md",
+  "hyperparameters": {
+    "length": 32,
+    "tau": 0.12,
+    "objective_score": 5.556107928355535,
+    "event_coverage": 0.8644226074218749,
+    "fixed_best": "rolling128",
+    "fixed_best_score": 5.65415154894193,
+    "selection": "development datasets 0-2, GRU, context 64, entry32+recovery64"
+  },
+  "source_sha256": "9592d7184dee5a6cffabe15915ae0183b3df9dc1ef7a1b54eb3b1583304439b7",
+  "data": {
+    "sha256": "171838853de5975c1b837195b908b75569617f3a34e4af266ec0b9201b3fae47",
+    "first": "1999-01-04",
+    "last": "2026-12-04",
+    "rows": 7151,
+    "assets": [
+      "AUD",
+      "CAD",
+      "NOK",
+      "SEK",
+      "NZD"
+    ],
+    "source_url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip"
+  },
+  "train_end": "2018-12-31",
+  "validation_end": "2020-12-31",
+  "evaluation_start": "2021-01-01",
+  "evaluation_end": "2026-10-09",
+  "sealed_segment_reused": false,
+  "seeds": [
+    731,
+    1731,
+    2731
+  ],
+  "assets": [
+    "AUD",
+    "CAD",
+    "NOK",
+    "SEK",
+    "NZD"
+  ],
+  "bootstrap": {
+    "block_days": 20,
+    "reps": 2000
+  },
+  "limitations": [
+    "fresh crosses share EUR and are not independent assets",
+    "no regime ground truth in real data",
+    "rule selects between two rolling windows only",
+    "no coverage guarantee claimed"
+  ]
+}

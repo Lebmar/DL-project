@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-05",
+  "source_sha256": "975335911fc9b048a6004fd5ccf71ec9937524d96cc3d1067a73f4df1f898f5d",
+  "inputs": [
+    "/Users/lebmar/Desktop/Deep Learning/DL-Project/03_code/DL-project/outputs/confirmatory_simulation/effective_memory_diagnostics.csv",
+    "/Users/lebmar/Desktop/Deep Learning/DL-Project/03_code/DL-project/outputs/confirmatory_simulation/issued"
+  ],
+  "outcome": "entry32 interval-score interaction, D=128",
+  "bootstrap_reps": 2000
+}

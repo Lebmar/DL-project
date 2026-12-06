@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-05",
+  "python": "3.12.13",
+  "source_sha256": "1e7518527b0c57160c1a1388ddf93b1e30cbddd73f1d87df85d02c90b4e40c52",
+  "inputs": [
+    "/Users/lebmar/Desktop/Deep Learning/DL-Project/03_code/DL-project/outputs/confirmatory_simulation/effects_by_dataset_seed_crossed_bootstrap.csv",
+    "/Users/lebmar/Desktop/Deep Learning/DL-Project/03_code/DL-project/outputs/confirmatory_simulation/effective_memory_diagnostics.csv",
+    "/Users/lebmar/Desktop/Deep Learning/DL-Project/03_code/DL-project/outputs/confirmatory_baselines/baseline_crossed_bootstrap.csv"
+  ],
+  "figures": [
+    "adaptive_memory_crossing.pdf",
+    "combined_interaction_by_phase.pdf",
+    "combined_pathway_decomposition.pdf",
+    "effective_memory.pdf",
+    "interaction_by_phase.pdf",
+    "pathway_decomposition.pdf",
+    "strong_baselines.pdf"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-05",
+  "protocol": "research/preregistered_addendum_2026_12_05.md",
+  "source_sha256": "8ae0a95a4c49bb7df629fb0a40688d5fe61c65db3981ae3d976f60f93c33c9e3",
+  "inputs": [
+    "/Users/lebmar/Desktop/Deep Learning/DL-Project/03_code/DL-project/outputs/confirmatory_simulation/issued",
+    "/Users/lebmar/Desktop/Deep Learning/DL-Project/03_code/DL-project/outputs/confirmatory_simulation_extra/issued",
+    "/Users/lebmar/Desktop/Deep Learning/DL-Project/03_code/DL-project/outputs/confirmatory_simulation_extra_tcn/issued",
+    "/Users/lebmar/Desktop/Deep Learning/DL-Project/03_code/DL-project/outputs/confirmatory_simulation_extra2/issued",
+    "/Users/lebmar/Desktop/Deep Learning/DL-Project/03_code/DL-project/outputs/confirmatory_simulation_extra2_tcn/issued",
+    "/Users/lebmar/Desktop/Deep Learning/DL-Project/03_code/DL-project/outputs/confirmatory_simulation_extra3/issued",
+    "/Users/lebmar/Desktop/Deep Learning/DL-Project/03_code/DL-project/outputs/confirmatory_simulation_extra3_tcn/issued"
+  ],
+  "method_memory_grids": {
+    "saocp_lifetime": [
+      4,
+      8,
+      16
+    ],
+    "aci_gamma": [
+      0.005,
+      0.01,
+      0.02
+    ],
+    "two_ewma_fast": [
+      0.8,
+      0.9
+    ]
+  },
+  "strong_paths_per_seed": 32,
+  "bootstrap_reps": 2000,
+  "wall_seconds": 3874.7749099731445,
+  "estimand": "(high-memory minus low-memory adjusted score at context 64) minus (same at context 16)",
+  "limitations": [
+    "SAOCP uses 32 paths per seed; ACI and two-EWMA use 128",
+    "memory grids are diagnostic, not tuned on sealed data",
+    "no coverage guarantee for financial score bounds",
+    "ACI gain increases adaptation speed (shorter memory); SAOCP lifetime and two-EWMA decay increase memory length: signs are reported in raw parameter direction"
+  ]
+}

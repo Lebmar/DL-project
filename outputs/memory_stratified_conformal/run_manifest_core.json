@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-06",
+  "protocol": "research/preregistered_addendum_v6.md",
+  "group": "core",
+  "assets": [
+    "USD",
+    "JPY",
+    "GBP",
+    "CHF"
+  ],
+  "seeds": [
+    731,
+    1731,
+    2731
+  ],
+  "theta": 0.0,
+  "window": 128,
+  "train_end": "2006-12-31",
+  "validation": [
+    "2007-01-01",
+    "2007-12-31"
+  ],
+  "replay_start": "2007-01-01",
+  "windows": [
+    [
+      "2008-01-01",
+      "2009-12-31",
+      "crisis_2008_2009"
+    ],
+    [
+      "2020-01-01",
+      "2020-12-31",
+      "crisis_2020"
+    ]
+  ],
+  "data": {
+    "sha256": "171838853de5975c1b837195b908b75569617f3a34e4af266ec0b9201b3fae47",
+    "assets": [
+      "USD",
+      "JPY",
+      "GBP",
+      "CHF"
+    ],
+    "first": "1999-01-04",
+    "last": "2026-12-04"
+  },
+  "fits": [
+    {
+      "seed": 731,
+      "validation_nll": 0.5576769451300303
+    },
+    {
+      "seed": 1731,
+      "validation_nll": 0.5595388794646544
+    },
+    {
+      "seed": 2731,
+      "validation_nll": 0.5656772759615206
+    }
+  ],
+  "block_days": 20,
+  "bootstrap_reps": 2000,
+  "wall_seconds": 8.97816014289856,
+  "python": "3.12.13",
+  "torch": "2.14.1",
+  "script_sha256": "d46bbfdb24989f52c81b35a90a467e01fa44a496b6acb39fedb83877c7000299"
+}

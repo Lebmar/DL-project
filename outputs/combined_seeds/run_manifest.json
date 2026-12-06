@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-05",
+  "source_sha256": "9be4dae36cccfa4e3ad058f5db9b3cafa12b04dd410d4cd0692b3004d733e847",
+  "inputs": [
+    "/Users/lebmar/Desktop/Deep Learning/DL-Project/03_code/DL-project/outputs/confirmatory_simulation",
+    "/Users/lebmar/Desktop/Deep Learning/DL-Project/03_code/DL-project/outputs/confirmatory_simulation_extra",
+    "/Users/lebmar/Desktop/Deep Learning/DL-Project/03_code/DL-project/outputs/confirmatory_simulation_extra_tcn",
+    "/Users/lebmar/Desktop/Deep Learning/DL-Project/03_code/DL-project/outputs/confirmatory_simulation_extra2",
+    "/Users/lebmar/Desktop/Deep Learning/DL-Project/03_code/DL-project/outputs/confirmatory_simulation_extra2_tcn",
+    "/Users/lebmar/Desktop/Deep Learning/DL-Project/03_code/DL-project/outputs/confirmatory_simulation_extra3",
+    "/Users/lebmar/Desktop/Deep Learning/DL-Project/03_code/DL-project/outputs/confirmatory_simulation_extra3_tcn"
+  ],
+  "bootstrap_reps": 2000,
+  "datasets": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "gru_seeds": [
+    1701,
+    1702,
+    1703,
+    1704,
+    1705,
+    1706,
+    1707,
+    1708,
+    1709,
+    1710
+  ],
+  "tcn_seeds": [
+    1701,
+    1702,
+    1703,
+    1704,
+    1705,
+    1706,
+    1707,
+    1708,
+    1709,
+    1710
+  ]
+}

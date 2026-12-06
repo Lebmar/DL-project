@@ -19,3 +19,18 @@ outputs/public_fx/predictions.csv
 outputs/strong_calibration/predictions.csv
 outputs/strong_calibration/validation_diagnostics.csv
 outputs/strong_calibration/reconstructed_validation_forecasts.csv
+
+# Large regenerable artifacts (summaries, manifests and hashes are committed).
+# Issued trajectories can be rebuilt with scripts/run_confirmatory_simulation.py
+# using the seeds recorded in the corresponding run_manifest.json files.
+.deps/
+outputs/confirmatory_simulation*/issued/
+outputs/conditional_quantile_conformal/real_detail.csv
+outputs/conditional_quantile_conformal/diagnostic_rolling_refit_detail.csv
+outputs/confirmatory_baselines/baseline_by_seed.csv
+outputs/phase_aware_calibration/fresh_real_predictions.csv
+outputs/context_gated_calibration/fresh_real_predictions.csv
+outputs/default_long_gated_calibration/fresh_real_predictions.csv
+outputs/cross_context_conformal/real_detail.csv
+outputs/memory_stratified_conformal/real_detail_core.csv
+outputs/memory_stratified_conformal/real_detail_fresh.csv

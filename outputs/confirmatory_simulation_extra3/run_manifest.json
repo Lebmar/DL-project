@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-05",
+  "protocol": "research/preregistered_protocol.md",
+  "python": "3.12.13",
+  "torch": "2.14.1",
+  "numpy": "2.5.4",
+  "source_sha256": "971c06114be89046656fb9da3edae5c3f8e180a62c7ebddf43531e8628214060",
+  "protocol_sha256": "7ccffb93cb1a79f13a43817ea753717b9411250f97d437ab3a8b100962a4292d",
+  "datasets": [
+    3,
+    4,
+    5
+  ],
+  "architectures": [
+    "gru"
+  ],
+  "train_seeds": [
+    1706,
+    1707,
+    1708,
+    1709,
+    1710
+  ],
+  "epochs": 30,
+  "patience": 5,
+  "primary_only": true,
+  "test_paths_per_dataset": 128,
+  "length": 768,
+  "burn_in": 128,
+  "scenarios": [
+    "gaussian_k3_D1_primary",
+    "gaussian_k3_D5_primary",
+    "gaussian_k3_D32_primary",
+    "gaussian_k3_D128_primary"
+  ],
+  "contexts": [
+    16,
+    64
+  ],
+  "windows": [
+    32,
+    128
+  ],
+  "bootstrap_reps": 2000,
+  "wall_seconds": 106.50735425949097,
+  "limitations": [
+    "crossed bootstrap over 5 seeds and 128 paths within each dataset; only 3 datasets",
+    "a != b is diagnostic intervention without coverage guarantee",
+    "true sigma and event labels are evaluation-only",
+    "no real data in this run",
+    "entry32 includes recovery for short events"
+  ]
+}
