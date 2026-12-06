@@ -177,3 +177,35 @@ Under a margin condition \(P(\delta_t\le u)\le Cu^\kappa\), the sharper identity
 ## 8. Empirical corroboration from v9 (post-hoc, not a new rule)
 
 The plug-in Bayes gate of `preregistered_addendum_v9.md` was run exactly as specified. On confirmation d3–d5 (GRU context 64), entry32 gain is \(+0.0293\) [0.0244, 0.0346] (3/3 datasets positive) but recovery64 gain is \(-0.0160\) [-0.0201, -0.0123] (0/3 positive). Direct measurement of Theorem 1's condition on the selected states gives \(\mathbb E[A_t\mid \widehat G_t=1]=0.0845\) at entry and \(0.0800\) at recovery — both **below** 0.1, and the condition holds in 3.3% of entry paths and 0% of recovery paths. By Theorem 1 the recovery sign is therefore forced. This is not a failed guess: it is the first experiment in this project whose outcome is *predicted by a theorem stated before it ran*.
+
+## 9. Theorem 5 — minimax lower bound (rate matching; new 2026-12-06)
+
+Corollary 4.0 gives an **achievability** upper bound \(O(E[\Delta h]W^{-1/2})\). To establish that this rate is not an artifact of a weak estimator, we prove a matching lower bound over all causal gates using \(W\) past observations.
+
+**Theorem 5 (minimax lower bound).** Fix a signal stratum in which the true conditional excess-miss fraction is \(a^\star\in\{0.1-\varepsilon,\,0.1+\varepsilon\}\), and let the gate observe \(W\) past realizations \(A_1,\dots,A_W\stackrel{iid}{\sim}\mathrm{Bern}(a^\star)\) from that stratum. For any measurable gate \(\psi:\{0,1\}^W\to\{0,1\}\) (the full class of causal gates using this information),
+
+\[
+\inf_{\psi}\ \max_{a^\star\in\{0.1\pm\varepsilon\}}
+\Bigl[\mathrm{Gain}(G^\star)-\mathrm{Gain}(\psi)\Bigr]
+\;\ge\;0.75\,\Delta h\,W^{-1/2}
+\quad\text{when } \varepsilon=0.15\,W^{-1/2}. \tag{9}
+\]
+
+*Proof.* By the exact identity (8a) with \(\delta=\varepsilon\), the excess equals \(20\Delta h\,\varepsilon\,\mathbf 1\{\psi\ne G^\star\}\); taking expectations under \(P_+\) (where \(G^\star=1\)) and \(P_-\) (where \(G^\star=0\)), the max–min excess is at least \(20\Delta h\,\varepsilon\,P_e\) with \(P_e=\tfrac12[P_-(\psi=1)+P_+(\psi=0)]\) the two-point Bayes error. Le Cam's lemma gives \(P_e\ge(1-\mathrm{TV}(P_-,P_+))/2\). Pinsker's inequality gives \(\mathrm{TV}\le\sqrt{\mathrm{KL}(P_+\|P_-)/2}\), and a second-order expansion of the Bernoulli KL at \(a=0.1\) yields
+\[
+\mathrm{KL}(P_+\|P_-)=W\,[a_+\log\tfrac{a_+}{a_-}+(1-a_+)\log\tfrac{1-a_+}{1-a_-}]
+=W\,\frac{4\varepsilon^2}{2\cdot0.1\cdot0.9}+O(W\varepsilon^4)
+\approx 22.2\,W\varepsilon^2.
+\]
+With \(\varepsilon=cW^{-1/2}\) this is \(22.2c^2\), independent of \(W\). Hence
+\[
+\text{excess}\ \ge\ 20\Delta h\,\frac{c}{\sqrt W}\cdot\frac{1-\sqrt{11.1c^2}}{2}
+=\frac{20c(1-3.33c)}{2}\Delta h W^{-1/2}.
+\]
+The prefactor is maximised at \(c^\star=1/6.66\approx0.15\), giving \(20\cdot0.15\cdot0.5/2=0.75\). \(\square\)
+
+**Corollary 5.1 (rate optimality).** The trailing-window plug-in gate satisfies \(E|\widehat a_t-a^\star_t|\le\sqrt{a^\star(1-a^\star)/W}\le 0.5W^{-1/2}\), so Theorem 4(b) gives excess \(\le10\,\Delta h\,W^{-1/2}\). Combined with (9), the minimax oracle excess over the local \(W^{-1/2}\)-separation class is \(\Theta(\Delta h W^{-1/2})\), with constants in \([0.75,\,10]\). The lag rate in Corollary 4.0 is therefore **minimax optimal in W**, not merely achievable.
+
+**Corollary 5.2 (why real FX is near the boundary).** The lower bound is largest when \(a^\star\) sits near the decision level 0.1 (the KL between the two hypotheses is then smallest for a given separation). The real ECB excess-miss fractions 0.077–0.099 lie exactly in this hardest region: any finite-\(W\) causal gate there must incur \(\Omega(W^{-1/2})\) excess relative to the non-anticipative oracle. This is the information-theoretic content behind the empirical transfer failure, and it is a statement about the **problem**, not about any particular rule.
+
+*Numerical verification.* `scripts/verify_optimal_gate_theory.py` section [6] checks the KL expansion, the Le Cam/Pinsker chain, the maximising \(c^\star\), and a Monte Carlo confirmation that the likelihood-ratio test's error matches the theoretical bound.

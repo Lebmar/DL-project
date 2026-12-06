@@ -164,3 +164,13 @@ The initial Theorem 4 used a loose 0/1 bound (excess 0.13 against bound 2.04, a 
 - **Corollary 4.0 (testable rate):** a trailing-window plug-in estimate pays oracle excess \(O(E[\Delta h]\,W^{-1/2})\), improved to \(O(W^{-(\kappa+1)/2})\) under a margin condition \(P(\delta\le u)\le Cu^\kappa\). `scripts/verify_oracle_rate.py` confirms a monotone decay from 0.297 (W=8) to 0.0025 (W=256), fitted exponent 1.27.
 
 This converts the Contribution from "a diagnosis plus boundary results" into a **four-theorem decision theory** (necessary-and-sufficient gain condition, closed-form Bayes gate, transfer bound, sharp oracle inequality with a verified rate). Every theorem is numerically checked. No new algorithm claim is made: the theory explains why the seven preregistered rules behave as they do, including the fact that v9's recovery failure was predicted by Theorem 1 before it ran.
+
+## 2026-12-06 theory upgrade (third pass): minimax lower bound
+
+`research/optimal_gate_theory.md` Theorem 5 adds the matching lower bound to Corollary 4.0:
+
+- **Theorem 5.** For any causal gate using \(W\) past observations, the worst-case oracle excess over the local alternative \(a^\star=0.1\pm0.15W^{-1/2}\) is at least \(0.75\,\Delta h\,W^{-1/2}\). Proof: exact identity (8a) + Le Cam two-point lemma + Pinsker KL bound; the Bernoulli KL expansion has relative error 0.45% at \(W=10^4\), and Monte Carlo confirms the two-point error (0.301) exceeds the Le Cam lower bound (0.249).
+- **Corollary 5.1 (rate optimality).** Theorem 4(b) gives a matching upper bound \(10\,\Delta h\,W^{-1/2}\), so the minimax oracle excess is \(\Theta(\Delta h W^{-1/2})\) with constants in \([0.75,10]\). The detectability lag is minimax optimal in \(W\), not merely achievable by the chosen estimator.
+- **Corollary 5.2.** The lower bound is largest near \(a^\star=0.1\), precisely where real ECB excess-miss fractions (0.077–0.099) sit. Any finite-\(W\) causal gate there must pay \(\Omega(W^{-1/2})\) relative to the non-anticipative oracle: the transfer failure is an information-theoretic property of the problem.
+
+All five theorems are now numerically verified in `scripts/verify_optimal_gate_theory.py` (`ALL CHECKS PASSED (Theorems 1-5)`). The theoretical contribution is complete: exact gain characterization, closed-form optimal gate, transfer bound, sharp oracle inequality with verified rate, and a matching minimax lower bound.

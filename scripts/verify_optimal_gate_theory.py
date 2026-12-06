@@ -159,3 +159,50 @@ for W in (16, 32, 64, 128):
 print("[5d] Cor 4.0 rate (excess vs window W):",
       " ".join(f"W={w}:{e:.4f}" for w, e in rates))
 print("\nALL CHECKS PASSED (incl. sharp Theorem 4 a/b/c and rate diagnostic)")
+
+# ---- [6] Theorem 5: minimax lower bound via Le Cam + Pinsker ----
+print("\n[6] Theorem 5 minimax lower bound:")
+def bern_kl(a1, a0):
+    return a1*np.log(a1/a0) + (1-a1)*np.log((1-a1)/(1-a0))
+
+best_c, best_const = None, -np.inf
+for c in np.linspace(0.01, 0.30, 300):
+    kl_const = 4*c*c/(2*0.1*0.9)          # KL / W  for eps = c/sqrt(W)
+    tv_bound = np.sqrt(kl_const/2)        # Pinsker
+    pe_lb = (1-tv_bound)/2                # Le Cam
+    const = 20*c*pe_lb                     # minimax excess constant
+    if const > best_const:
+        best_const, best_c = const, c
+print(f"  optimal c*={best_c:.3f}, minimax constant={best_const:.4f} (theorem claims 0.75)")
+assert abs(best_const - 0.75) < 0.05
+
+# KL expansion accuracy at c=0.15, large W
+W = 10000
+c = 0.15
+eps = c/np.sqrt(W)
+a0, a1 = 0.1-eps, 0.1+eps
+kl_exact = W*bern_kl(a1, a0)
+kl_approx = W*4*eps*eps/(2*0.1*0.9)
+print(f"  KL exact={kl_exact:.6f} approx={kl_approx:.6f} rel_err={abs(kl_exact-kl_approx)/kl_exact:.2e}")
+assert abs(kl_exact-kl_approx)/kl_exact < 0.01
+pe_lb = (1-np.sqrt(kl_exact/2))/2
+lower = 20*eps*pe_lb
+print(f"  W={W}: minimax excess lower bound={lower:.6f} = {lower*np.sqrt(W):.4f}/sqrt(W)")
+assert lower*np.sqrt(W) > 0.70
+
+# Monte Carlo: likelihood-ratio test on W Bern(0.1+eps) vs W Bern(0.1-eps)
+rng5 = np.random.default_rng(1234)
+n_rep = 4000
+err = 0
+for _ in range(n_rep):
+    sign = rng5.choice([-1, 1])
+    a = 0.1 + sign*eps
+    draws = (rng5.random(W) < a).sum()
+    # LR decision: compare to midpoint 0.1
+    decision = 1 if draws/W > 0.1 else 0
+    truth = 1 if sign > 0 else 0
+    err += (decision != truth)
+pe_mc = err/n_rep
+print(f"  MC two-point Bayes error={pe_mc:.4f} vs Le Cam lower={pe_lb:.4f} (valid: {pe_mc >= pe_lb-0.03})")
+assert pe_mc >= pe_lb - 0.03
+print("\nALL CHECKS PASSED (Theorems 1-5)")
