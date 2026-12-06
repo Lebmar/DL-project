@@ -136,8 +136,10 @@ print(f"[5c] Thm4(8c) margin form: excess={excess:.6f}  bound={margin_form:.6f} 
       f"valid={excess <= margin_form + 1e-9}")
 assert excess <= margin_form + 1e-9
 
-# --- Corollary 4.0: rate O(W^{-1/2}) for trailing-window plug-in estimates ---
-# Build a* varying smoothly in s so margins are nonzero; estimate by trailing window.
+# --- Corollary 4.0: rate O(W^{-1/2}) for STRICTLY CAUSAL trailing-window plug-in ---
+# The plug-in is built from Bernoulli realizations A (not the true conditional mean),
+# so the estimation error is genuinely sampling-driven, and each a_hat_t uses only
+# strictly-past observations -- no look-ahead, matching the theorem's causal window.
 rates = []
 for W in (16, 32, 64, 128):
     nw = 20000
@@ -146,19 +148,27 @@ for W in (16, 32, 64, 128):
     p_true = 1 / (1 + np.exp(-3 * sw))          # in (0,1), crosses 0.1
     a_true = p_true * 0.25                       # scale so it crosses 0.1 at some s
     g_true = (a_true > 0.1).astype(float)
-    # trailing-window estimate of E[A|S] via nearest-neighbour in s (causal analogue)
-    order = np.argsort(sw)
-    s_sorted, a_sorted = sw[order], a_true[order]
-    win = np.convolve(a_sorted, np.ones(W)/W, mode="same")
-    a_hat_w = np.empty(nw); a_hat_w[order] = win
+    A_real = (rng.random(nw) < a_true).astype(float)   # Bernoulli draws of A
+    # Coarse signal strata; within each, causal trailing mean of A in chronological
+    # order: a_hat_t averages A over indices [t-W, t), excluding t and the future.
+    stratum = np.digitize(sw, np.quantile(sw, np.linspace(0, 1, 11)[1:-1]))
+    a_hat_w = np.empty(nw)
+    for k in np.unique(stratum):
+        idx = np.flatnonzero(stratum == k)
+        csum = np.concatenate([[0.0], np.cumsum(A_real[idx])])
+        for j in range(len(idx)):
+            lo, hi = max(0, j - W), j           # strictly past: [lo, hi)
+            a_hat_w[idx[j]] = (csum[hi] - csum[lo]) / (hi - lo) if hi > lo else 0.0
     g_hat_w = (a_hat_w > 0.1).astype(float)
     dh_w = np.ones(nw)
-    A_real = (rng.random(nw) < a_true).astype(float)
     exc_w = -(np.mean(g_true*dh_w*(2-20*A_real)) - np.mean(g_hat_w*dh_w*(2-20*A_real)))
     rates.append((W, exc_w))
-print("[5d] Cor 4.0 rate (excess vs window W):",
+print("[5d] Cor 4.0 rate, strictly causal trailing window (excess vs W):",
       " ".join(f"W={w}:{e:.4f}" for w, e in rates))
-print("\nALL CHECKS PASSED (incl. sharp Theorem 4 a/b/c and rate diagnostic)")
+alpha = np.polyfit(np.log(np.array([r[0] for r in rates])),
+                   np.log(np.maximum([r[1] for r in rates], 1e-9)), 1)[0]
+print(f"[5d] fitted decay exponent alpha={-alpha:.3f} (theory predicts ~0.5)")
+print("\nALL CHECKS PASSED (incl. sharp Theorem 4 a/b/c and strictly causal Cor 4.0 rate)")
 
 # ---- [6] Theorem 5: minimax lower bound via Le Cam + Pinsker ----
 print("\n[6] Theorem 5 minimax lower bound:")

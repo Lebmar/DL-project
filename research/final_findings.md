@@ -5,7 +5,7 @@ All numbers come from artifacts generated in this session. The proposal appendix
 ## Decision gates
 
 ### Gate 1 — mechanism supported, conditional on duration and architecture
-Primary contrast: adjusted context × calibration-window interaction on 90% interval score. Final basis: **six generator-seed datasets × 10 training seeds per architecture × 128 paired paths**, crossed bootstrap within dataset. The six datasets are six seeds of one generator, not six data-generating mechanisms.
+Primary contrast: adjusted context × calibration-window interaction on 90% interval score. Final basis: **six generator-seed datasets × 10 training seeds per architecture × 128 paired paths**, crossed bootstrap within dataset. Single-number summaries (e.g. −0.249) are the unweighted mean of the six per-dataset crossed-bootstrap point estimates, each averaged over ten training seeds; they are not a seed-pooled bootstrap. (An earlier pooled check gave −0.256 because it mixed duplicate output directories; the canonical basis is `outputs/combined_seeds/combined_effects.csv`.) The six datasets are six seeds of one generator, not six data-generating mechanisms.
 
 - GRU, entry32 after D=128: negative CI excluding zero in **6/6 datasets**, mean ≈ −0.249.
 - GRU, recovery64 after D=128: negative in **4/6 datasets**, mean ≈ −0.029.
